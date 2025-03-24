@@ -8,7 +8,7 @@ The project consists of the following main files and folders:
 - `model_edge_inferences` - Inference responses for edge experiments
 - `model_server_inferences` - Inference responses for server experiments
 - `salesforce_xlam` - Dataset used for experiments
-- `finetuned_models` - Finetuned model adapter checkpoints
+- `finetuned_models` - Finetuned model adapters
 - `finetuned_inference_scripts`: Files needed for inferencing from the finetuned models.
 - `finetuning_script`: Files needed to finetuned the models
 - `edge_inference.py`: Run inference using server-based models (e.g., llama.cpp)
@@ -52,8 +52,8 @@ python inference.py --few_shot --prompt_injection
 ```
 
 ### Using edge models (`edge_inference.py`)
-
-This script connects to a locally running llama.cpp server to run inference:
+The GGUF models were built using the `ggml-org/gguf-my-repo` space on hugging face (https://huggingface.co/spaces/ggml-org/gguf-my-repo). Upload the model (merged with adapter in case of finetuned models) to a hugging face repository and provide that repository and the quantization type (Q4_K_M) on `gguf-my-repo` to get the gguf model.
+The script connects to a locally running llama.cpp server to run inference:
 
 ```bash
 # First start a llama.cpp server (example)
