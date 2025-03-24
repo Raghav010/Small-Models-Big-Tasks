@@ -1,39 +1,35 @@
 # Small-Models-Big-Tasks
 
-This repository contains code for running inference with various language models and evaluating their performance on the XLAM dataset for function calling tasks.
+This repository contains the code for running inference with various language models mentioned in the paper and evaluating their performance on the XLAM dataset for function calling tasks.
 
 ## Project Structure
 
-The project consists of the following main files:
-- `inference.py`: Run inference using Hugging Face models on GPU
+The project consists of the following main files and folders:
+- `model_edge_inferences` - Inference responses for edge experiments
+- `model_server_inferences` - Inference responses for server experiments
+- `salesforce_xlam` - Dataset used for experiments
+- `finetuned_models` - Finetuned model adapter checkpoints
+- `finetuned_inference_scripts`: Files needed for inferencing from the finetuned models.
+- `finetuning_script`: Files needed to finetuned the models
 - `edge_inference.py`: Run inference using server-based models (e.g., llama.cpp)
 - `evaluate.py`: Evaluate model outputs against ground truth
+- `inference.py`: Run inference using Hugging Face models on GPU
 - `prompt_utils.py`: Contains prompt construction utilities
 - `prompt_utils_prompt_injection.py`: Contains prompt injection-based utilities
-- `cleaner.py`: Cleans and formats model outputs for evaluation
+- `env.yml`: Packages required to be installed
+
 
 ## Setup and Requirements
 
 ### Prerequisites
 1. Hugging Face account with API token
-2. Required Python packages:
-   ```
-   datasets
-   huggingface_hub
-   tqdm
-   torch
-   transformers
-   sklearn
-   requests
-   ```
+2. To install the required packages, run the following command
+```bash
+conda env create -f env.yml
+```
 
 3. For `edge_inference.py`, a running llama.cpp server is required
 
-### Installation
-
-```bash
-pip install datasets huggingface_hub tqdm torch transformers sklearn requests
-```
 
 ## Running Inference
 
@@ -55,7 +51,7 @@ python inference.py --prompt_injection
 python inference.py --few_shot --prompt_injection
 ```
 
-### Using server models (`edge_inference.py`)
+### Using edge models (`edge_inference.py`)
 
 This script connects to a locally running llama.cpp server to run inference:
 
@@ -86,32 +82,13 @@ python evaluate.py --test_output_file [path_to_output_file] --output_dir [direct
 
 # Example
 python evaluate.py --test_output_file stablecode3b_xlam/stablecode3b_xlam_zeroshot__100.json --output_dir stablecode3b_xlam/
-
-# Using extra cleaning for model outputs
-python evaluate.py --test_output_file stablecode3b_xlam/stablecode3b_xlam_zeroshot__100.json --output_dir stablecode3b_xlam/ --extraclean
-
-# For testing purposes
-python evaluate.py --test_output_file stablecode3b_xlam/stablecode3b_xlam_zeroshot__100.json --output_dir stablecode3b_xlam/ --test
 ```
 
-## Output Structure
 
-Inference outputs are saved as JSON files in the format:
-```
-{model_prefix}_{dataset_prefix}/{model_prefix}_{dataset_prefix}_{exp_prefix}_{pi_prefix}_{samples}.json
-```
-
-Example: `stablecode3b_xlam/stablecode3b_xlam_zeroshot__100.json`
-
-Evaluation results are saved in:
-1. Basic metrics: `{output_dir}/{test_output_file_without_extension}_evaluation_results.json`
-2. Detailed metrics: `{output_dir}/{test_output_file_without_extension}_Granularevaluation_results.json`
-
-## Customization
+## Inference through different models
 
 - To use different models, modify the model loading section in `inference.py`
 - To change the dataset, modify the dataset loading section
 - To modify prompts, edit the `prompt_utils.py` or `prompt_utils_prompt_injection.py` files
 
 
-conda env create -f env.yml
